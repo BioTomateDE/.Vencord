@@ -287,14 +287,12 @@ function buildViewSegments(diffParts: DiffPart[], view: "original" | "updated"):
     const segments: DiffPart[] = [];
 
     for (const part of diffParts) {
-        if ((view === "original" && part.type === "added") || (view === "updated" && part.type === "removed")) {
-            continue;
-        }
-        const last = segments[segments.length - 1];
-        if (last && last.type === part.type) {
-            last.text += part.text;
+        if (view === "original") {
+            if (part.type === "added") continue;
+            segments.push(part);
         } else {
-            segments.push({ ...part });
+            if (part.type === "removed") continue;
+            segments.push(part);
         }
     }
 
